@@ -185,6 +185,56 @@
 .nft-market-footer{text-align:center;font-size:11px;color:#88838f;padding:7px 0 2px}
 @media(max-width:380px){.nft-market-window{padding:12px 9px 8px}.nft-market-grid{gap:8px}.nft-offer{border-radius:19px;padding:7px 5px 8px}.nft-offer-price{padding:8px 2px}.nft-offer-id{font-size:10px}}
 
+
+.nft-market-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+.nft-color-heading{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:12px 5px 3px;color:#25232b}
+.nft-color-heading b{font-size:15px;font-weight:950}
+.nft-color-heading small{margin-left:auto;font-size:11px;color:#77717e;font-weight:800}
+.nft-color-dot{width:13px;height:13px;border-radius:50%;border:2px solid #ffffff;box-shadow:0 0 0 1px #0002}
+.nft-offer-pattern{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr)}
+.nft-offer-pattern span{opacity:.19}
+.nft-offer-pattern span:nth-child(odd){opacity:.09}
+.nft-offer-name{font-size:9px}
+
+
+/* V13 marketplace layout repair */
+.nft-market-window{height:min(92dvh,920px);max-height:92dvh;min-height:0}
+.nft-market-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:10px;overflow-y:auto;overflow-x:hidden;padding:0 1px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.nft-color-heading{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:12px 7px 3px;color:#555;min-height:34px}
+.nft-color-heading small{margin-left:auto;color:#85838d;font-size:11px}
+.nft-color-dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #0002}
+.nft-model-heading{grid-column:1/-1;padding:12px 7px 2px;color:#25232c;font-size:14px;font-weight:950}
+.nft-offer{height:245px;min-height:245px;aspect-ratio:auto;position:relative;isolation:isolate;overflow:hidden}
+.nft-offer-pattern{position:absolute!important;inset:0!important;z-index:0!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;align-items:center!important;justify-items:center!important;pointer-events:none!important}
+.nft-offer-pattern span{position:static!important;display:block!important;inset:auto!important;transform:rotate(-12deg)!important;font-size:clamp(13px,3.5vw,19px)!important;line-height:1!important;opacity:.17!important;filter:none!important}
+.nft-offer-pattern span:nth-child(odd){transform:rotate(12deg) scale(.88)!important;opacity:.12!important}
+.nft-offer-id,.nft-offer-ribbon,.nft-offer-art,.nft-offer-name,.nft-offer-price{z-index:2}
+.nft-offer-art{height:61%;width:100%;padding:24px 3px 0;display:flex;align-items:center;justify-content:center;position:relative;filter:none!important}
+.nft-offer-art img{width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%}
+.nft-offer-name{font-size:10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nft-offer-price{cursor:pointer;min-height:37px}
+.nft-offer-price:disabled{cursor:default}
+.nft-model-classic .nft-offer-art img{filter:drop-shadow(0 5px 4px #0004)}
+.nft-model-gloss .nft-offer-art img{filter:drop-shadow(0 5px 4px #0004) saturate(1.3) contrast(1.12)}
+.nft-model-ghost .nft-offer-art img{filter:drop-shadow(0 5px 4px #0004) brightness(1.15) saturate(.72);opacity:.88}
+.nft-model-neon .nft-offer-art img{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px var(--offer)) saturate(1.4)}
+.nft-model-royal .nft-offer-art img{filter:drop-shadow(0 5px 4px #0004) saturate(1.45) contrast(1.08)}
+.nft-model-gloss:after,.nft-model-ghost:after,.nft-model-neon:after,.nft-model-royal:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff50;border-radius:19px;pointer-events:none;z-index:1}
+.nft-model-gloss:after{background:linear-gradient(125deg,#ffffff26,transparent 35%,transparent 65%,#ffffff12)}
+.nft-model-ghost:after{border-style:dashed;border-color:#ffffff80}
+.nft-model-neon:after{box-shadow:inset 0 0 16px #ffffff38,0 0 10px var(--offer)}
+.nft-model-royal:after{border:3px double #ffe7a0;box-shadow:inset 0 0 0 3px #ffffff22}
+.nft-confirm{position:absolute;inset:0;z-index:20;background:#10101b99;display:none;align-items:center;justify-content:center;padding:22px}
+.nft-confirm.show{display:flex}
+.nft-confirm-box{width:min(330px,100%);background:#fff;border-radius:24px;padding:22px 18px;color:#191722;text-align:center;box-shadow:0 16px 50px #0005}
+.nft-confirm-box h3{font-size:20px;margin:0 0 8px}
+.nft-confirm-box p{font-size:14px;color:#777;margin:0 0 18px}
+.nft-confirm-actions{display:flex;gap:9px}
+.nft-confirm-actions button{flex:1;border:0;border-radius:14px;padding:12px 7px;font-weight:900;font-size:14px}
+#nftConfirmCancel{background:#efedf3;color:#333}
+#nftConfirmBuy{background:#ffc84d;color:#392500}
+@media(max-width:380px){.nft-offer{height:215px;min-height:215px;border-radius:18px}.nft-market-grid{gap:8px}.nft-offer-art{height:60%}.nft-market-window{height:92dvh}}
+
 </style>
 </head>
 <body><main class="app">
@@ -209,6 +259,7 @@
   <div class="nft-market-tools"><span>⭐ Цена</span><span>Модель ↕</span><span>Фон ↕</span></div>
   <div class="nft-market-grid" id="nftMarketGrid"></div>
   <div class="nft-market-footer">Покупка за игровые звёзды</div>
+  <div class="nft-confirm" id="nftConfirm"><div class="nft-confirm-box"><h3>Подтвердить покупку?</h3><p id="nftConfirmText">Списать звёзды с баланса?</p><div class="nft-confirm-actions"><button id="nftConfirmCancel">Отмена</button><button id="nftConfirmBuy">Купить</button></div></div></div>
  </div>
 </div>
 
@@ -226,26 +277,29 @@ const giftImageNames=['tea','bunny','heart','pen','numbers','ring','wreath','lol
 function renderGifts(){let grid=$('giftGrid');grid.innerHTML='';gifts.forEach((g,i)=>{let got=unlocked.includes(i);let key=giftImageNames[i];let img=giftImages[key]||'';let art=key==='ring'?`<div class="ring-object" aria-label="Золотое кольцо"><svg viewBox="0 0 150 130" role="img"><defs><linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4a6"/><stop offset=".22" stop-color="#e8a91d"/><stop offset=".48" stop-color="#fff1a0"/><stop offset=".72" stop-color="#b87508"/><stop offset="1" stop-color="#ffe477"/></linearGradient><linearGradient id="ringSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#c9870b"/><stop offset="1" stop-color="#8f5300"/></linearGradient><linearGradient id="ringFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5b2"/><stop offset=".45" stop-color="#e6a51c"/><stop offset="1" stop-color="#9d5b00"/></linearGradient></defs><ellipse cx="75" cy="82" rx="55" ry="29" fill="url(#ringGold)" stroke="#a66a08" stroke-width="3"/><ellipse cx="75" cy="81" rx="31" ry="14" fill="#fff" stroke="#bd861e" stroke-width="4"/><path d="M20 70 Q26 99 75 110 Q124 99 130 70 L118 92 Q75 116 32 92Z" fill="url(#ringSide)" stroke="#a66a08" stroke-width="2"/><path d="M39 47 L53 24 Q75 13 97 24 L111 47 L102 72 Q75 85 48 72Z" fill="url(#ringFace)" stroke="#a56b0a" stroke-width="3"/><path d="M53 25 Q75 12 97 25 L104 45 Q75 58 46 45Z" fill="#ffe58a" opacity=".8"/><path d="M75 28 L85 38 L75 48 L65 38Z" fill="#d38c0b" stroke="#fff0a0" stroke-width="2"/><path d="M28 74 Q40 93 60 96" fill="none" stroke="#fff2a5" stroke-width="4" opacity=".7"/><path d="M91 94 Q111 89 121 73" fill="none" stroke="#fff0a0" stroke-width="3" opacity=".55"/></svg></div>`:`<img class="gift-main" src="${img}" alt="${g[0]}">`;let spoon=key==='tea'?`<svg class="spoon-svg" viewBox="0 0 28 110" aria-hidden="true"><defs><linearGradient id="spoonMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#66717e"/><stop offset=".24" stop-color="#ffffff"/><stop offset=".52" stop-color="#aeb9c4"/><stop offset=".78" stop-color="#ffffff"/><stop offset="1" stop-color="#596574"/></linearGradient></defs><path d="M14 8 C5 8 3 18 5 27 C7 37 11 42 14 43 C18 41 22 35 23 26 C25 17 22 8 14 8Z" fill="url(#spoonMetal)" stroke="#65717d" stroke-width="1.5"/><path d="M14 41 C13 56 12 76 13 101 Q14 106 15 101 C16 78 15 57 14 41Z" fill="url(#spoonMetal)" stroke="#66717e" stroke-width="1.2"/><path d="M10 14 Q7 24 12 34" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/></svg>`:'';let particles=Array.from({length:12},()=>'<i></i>').join('');let owned=ownedNFTs.filter(x=>x.gift===i).length;grid.insertAdjacentHTML('beforeend',`<article class="gift ${key} ${got?'':'locked'}" data-gift="${i}" role="button" tabindex="0" aria-label="Открыть варианты ${g[0]}"><span class="ribbon">МАРКЕТ</span><div class="art">${art}${spoon}<div class="confetti">${particles}</div></div><b>${g[0]}</b><small>⭐ ${Number(g[2]).toLocaleString('ru-RU')}+</small><em class="owned-count">${owned?`Куплено: ${owned}`:'Выбрать NFT'}</em></article>`)});}
 
 
+
 const nftColors=[
  {color:'#55bd79',name:'Зелёный',base:391,filter:'saturate(1.12)'},
- {color:'#328eae',name:'Синий',base:671,filter:'saturate(1.2) hue-rotate(8deg)'},
- {color:'#a96935',name:'Коричневый',base:950,filter:'sepia(.18) saturate(1.2)'},
- {color:'#713c4b',name:'Бордовый',base:1290,filter:'saturate(1.2) hue-rotate(305deg)'},
- {color:'#c45b91',name:'Розовый',base:1590,filter:'saturate(1.35) hue-rotate(320deg)'},
- {color:'#276b9c',name:'Глубокий синий',base:1990,filter:'saturate(1.4) hue-rotate(15deg)'},
- {color:'#4b9b83',name:'Бирюзовый',base:2390,filter:'hue-rotate(28deg) saturate(1.25)'},
- {color:'#66777c',name:'Серый',base:2890,filter:'grayscale(.38) saturate(.85)'},
- {color:'#8b5a9c',name:'Фиолетовый',base:3790,filter:'hue-rotate(265deg) saturate(1.35)'},
- {color:'#171923',name:'Чёрный',base:5990,filter:'brightness(.72) contrast(1.25) saturate(.7)'}
+ {color:'#328eae',name:'Синий',base:441,filter:'saturate(1.2) hue-rotate(8deg)'},
+ {color:'#a96935',name:'Коричневый',base:491,filter:'sepia(.18) saturate(1.2)'},
+ {color:'#713c4b',name:'Бордовый',base:541,filter:'saturate(1.2) hue-rotate(305deg)'},
+ {color:'#c45b91',name:'Розовый',base:591,filter:'saturate(1.35) hue-rotate(320deg)'},
+ {color:'#276b9c',name:'Глубокий синий',base:641,filter:'saturate(1.4) hue-rotate(15deg)'},
+ {color:'#4b9b83',name:'Бирюзовый',base:691,filter:'hue-rotate(28deg) saturate(1.25)'},
+ {color:'#66777c',name:'Серый',base:741,filter:'grayscale(.38) saturate(.85)'},
+ {color:'#8b5a9c',name:'Фиолетовый',base:791,filter:'hue-rotate(265deg) saturate(1.35)'},
+ {color:'#171923',name:'Чёрный',base:900,filter:'brightness(.72) contrast(1.25) saturate(.7)'}
 ];
-const nftEmojis=['💗','🌸','🦋','🍀','⭐','🔥','🌙','🍓','🎀','✨','🌈','💎'];
-const nftModels=['Classic','Shiny','Dream','Royal','Pop','Crystal','Magic','Neon','Lucky','Pearl','Star','Deluxe'];
-const nftOffers=nftColors.flatMap((c,ci)=>nftEmojis.map((emoji,ei)=>({
- color:c.color,colorName:c.name,emoji,price:c.base+ei*17+ci*3,
- model:nftModels[ei],filter:c.filter, colorIndex:ci,emojiIndex:ei
-})));
-let nftGiftIndex=0;
-function nftOfferId(i){return `${nftGiftIndex}|${i}`}
+const nftEmojis=['❤️','⭐','🌸','🦋','🍀','🔥','💎','🌙','🍓','🎀','🌈','✨'];
+const nftModels=[
+ {id:'classic',name:'Классик',extra:0},
+ {id:'gloss',name:'Глянец',extra:90},
+ {id:'ghost',name:'Призрак',extra:160},
+ {id:'neon',name:'Неон',extra:260},
+ {id:'royal',name:'Королевский',extra:420}
+];
+let nftGiftIndex=0,pendingNftPurchase=null;
+function nftOfferId(modelIndex,colorIndex,emojiIndex){return `${nftGiftIndex}|m${modelIndex}|c${colorIndex}|e${emojiIndex}`}
 function nftArtMarkup(key,src){
  if(key==='ring')return `<div class="ring-object"><svg viewBox="0 0 150 130"><defs><linearGradient id="marketGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4a6"/><stop offset=".5" stop-color="#e8a91d"/><stop offset="1" stop-color="#9d5b00"/></linearGradient></defs><ellipse cx="75" cy="82" rx="55" ry="29" fill="url(#marketGold)" stroke="#a66a08" stroke-width="3"/><ellipse cx="75" cy="81" rx="31" ry="14" fill="#fff" stroke="#bd861e" stroke-width="4"/><path d="M20 70 Q26 99 75 110 Q124 99 130 70 L118 92 Q75 116 32 92Z" fill="url(#marketGold)" stroke="#a66a08" stroke-width="2"/><path d="M39 47 L53 24 Q75 13 97 24 L111 47 L102 72 Q75 85 48 72Z" fill="url(#marketGold)" stroke="#a56b0a" stroke-width="3"/></svg></div>`;
  return `<img src="${src}" alt="">`;
@@ -253,37 +307,59 @@ function nftArtMarkup(key,src){
 function drawNftMarket(){
  const g=gifts[nftGiftIndex],key=giftImageNames[nftGiftIndex],src=giftImages[key]||'';
  $('nftTitle').textContent=g[0];
- $('nftOffersCount').textContent='120 предложений';
+ $('nftOffersCount').textContent='600 вариантов · 5 моделей × 10 цветов × 12 эмодзи';
  $('nftBalance').textContent=Number(balance).toLocaleString('ru-RU');
- $('nftMarketGrid').innerHTML=nftOffers.map((offer,i)=>{
-  const id=nftOfferId(i),owned=ownedNFTs.some(x=>x.id===id);
-  const pattern=Array.from({length:36},(_,n)=>`<span>${offer.emoji}</span>`).join('');
-  const offerNumber=String(100000+nftGiftIndex*120+i);
-  return `<article class="nft-offer" style="--offer:${offer.color}">
-   <div class="nft-offer-pattern">${pattern}</div>
-   <span class="nft-offer-ribbon">${offer.colorName}</span><span class="nft-offer-id">#${offerNumber}</span>
-   <div class="nft-offer-art" style="filter:drop-shadow(0 5px 4px #0004) ${offer.filter}">${nftArtMarkup(key,src)}</div>
-   <div class="nft-offer-name">${offer.model} · ${offer.emoji}</div>
-   <button class="nft-offer-price" data-buy-offer="${i}" ${owned?'disabled':''}>${owned?'✓ Куплено':'★ '+offer.price.toLocaleString('ru-RU')}</button>
-  </article>`;
- }).join('');
+ let cards='';
+ nftModels.forEach((model,m)=>{
+  cards+=`<div class="nft-model-heading">${model.name} <small style="color:#888;font-weight:650">· 120 вариантов</small></div>`;
+  nftColors.forEach((color,c)=>{
+   cards+=`<div class="nft-color-heading"><span class="nft-color-dot" style="background:${color.color}"></span><b>${color.name}</b><small>12 эмодзи</small></div>`;
+   nftEmojis.forEach((emoji,e)=>{
+    const id=nftOfferId(m,c,e),owned=ownedNFTs.some(x=>x.id===id);
+    const pattern=Array.from({length:36},()=>`<span>${emoji}</span>`).join('');
+    const serial=String(100000+nftGiftIndex*10000+m*1200+c*12+e).slice(0,6);
+    const price=(c===9)?900:color.base+model.extra;
+    cards+=`<article class="nft-offer nft-model-${model.id}" style="--offer:${color.color}">
+     <div class="nft-offer-pattern">${pattern}</div>
+     <span class="nft-offer-id">#${serial}</span>
+     <div class="nft-offer-art" style="filter:${color.filter}">${nftArtMarkup(key,src)}</div>
+     <div class="nft-offer-name">${model.name} · ${emoji}</div>
+     <button class="nft-offer-price" data-buy-model="${m}" data-buy-color="${c}" data-buy-emoji="${e}" ${owned?'disabled':''}>${owned?'✓ Куплено':'⭐ '+price.toLocaleString('ru-RU')}</button>
+    </article>`;
+   });
+  });
+ });
+ $('nftMarketGrid').innerHTML=cards;
 }
 function openNftShop(index){
  nftGiftIndex=index;drawNftMarket();
  $('nftOverlay').classList.add('show');$('nftOverlay').setAttribute('aria-hidden','false');
 }
-function closeNftShop(){$('nftOverlay').classList.remove('show');$('nftOverlay').setAttribute('aria-hidden','true')}
+function closeNftShop(){$('nftOverlay').classList.remove('show');$('nftOverlay').setAttribute('aria-hidden','true');$('nftConfirm').classList.remove('show');pendingNftPurchase=null}
+function cancelNftPurchase(){pendingNftPurchase=null;$('nftConfirm').classList.remove('show')}
+function confirmNftPurchase(){
+ if(!pendingNftPurchase)return;
+ const {m,c,e,price,id,model,color,emoji}=pendingNftPurchase;
+ if(ownedNFTs.some(x=>x.id===id)){cancelNftPurchase();return}
+ if(balance<price){toast(`Не хватает ⭐ ${(price-balance).toLocaleString('ru-RU')}.`);cancelNftPurchase();return}
+ balance-=price;
+ ownedNFTs.push({id,gift:nftGiftIndex,modelIndex:m,colorIndex:c,emojiIndex:e,color:color.color,emoji,model:model.name,price});
+ persist();update();drawNftMarket();renderGifts();cancelNftPurchase();toast('NFT куплен и добавлен в коллекцию!');
+}
 $('giftGrid').addEventListener('click',e=>{let card=e.target.closest('[data-gift]');if(card)openNftShop(Number(card.dataset.gift))});
 $('giftGrid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-gift]')){e.preventDefault();openNftShop(Number(e.target.dataset.gift))}});
 $('nftMarketGrid').addEventListener('click',e=>{
- const b=e.target.closest('[data-buy-offer]');if(!b)return;
- const i=Number(b.dataset.buyOffer),offer=nftOffers[i],id=nftOfferId(i);
+ const b=e.target.closest('[data-buy-model]');if(!b)return;
+ const m=Number(b.dataset.buyModel),c=Number(b.dataset.buyColor),em=Number(b.dataset.buyEmoji);
+ const model=nftModels[m],color=nftColors[c],emoji=nftEmojis[em],price=(c===9)?900:color.base+model.extra,id=nftOfferId(m,c,em);
  if(ownedNFTs.some(x=>x.id===id)){toast('Этот NFT уже куплен.');return}
- if(balance<offer.price){toast(`Не хватает ⭐ ${(offer.price-balance).toLocaleString('ru-RU')}. Заработай ещё звёзды в игре.`);return}
- balance-=offer.price;
- ownedNFTs.push({id,gift:nftGiftIndex,offer:i,color:offer.color,emoji:offer.emoji,model:offer.model,price:offer.price});
- persist();update();drawNftMarket();renderGifts();toast('NFT куплен и добавлен в коллекцию!');
+ if(balance<price){toast(`Не хватает ⭐ ${(price-balance).toLocaleString('ru-RU')}.`);return}
+ pendingNftPurchase={m,c,e:em,price,id,model,color,emoji};
+ $('nftConfirmText').textContent=`${model.name} · ${color.name} · ${emoji}. Цена: ⭐ ${price.toLocaleString('ru-RU')}.`;
+ $('nftConfirm').classList.add('show');
 });
+$('nftConfirmCancel').onclick=cancelNftPurchase;
+$('nftConfirmBuy').onclick=confirmNftPurchase;
 $('nftClose').onclick=closeNftShop;
 $('nftOverlay').addEventListener('click',e=>{if(e.target===$('nftOverlay'))closeNftShop()});
 
